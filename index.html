@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flojoke — flow cytometry analysis</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand"><span class="logo">◐</span> Flojoke</div>
+    <div class="group">
+      <button class="act-open" title="Open FCS files">Open FCS…</button>
+      <button class="act-demo" title="Generate three synthetic PBMC samples">Demo data</button>
+    </div>
+    <div class="group">
+      <button id="btn-load">Open workspace…</button>
+      <button id="btn-save">Save workspace</button>
+    </div>
+    <div class="group">
+      <button id="btn-comp">Compensation</button>
+      <button id="btn-batch">Batch table</button>
+    </div>
+    <div class="group">
+      <button id="btn-png" title="Export the current plot as PNG">Export PNG</button>
+      <button id="btn-fcs" title="Export the current population as an FCS 3.1 file">Export FCS</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="left">
+      <section class="panel">
+        <h3>Samples</h3>
+        <ul id="samples" class="list"></ul>
+      </section>
+      <section class="panel grow">
+        <h3>Populations</h3>
+        <div id="tree"></div>
+      </section>
+    </aside>
+
+    <section class="center">
+      <div id="empty" class="empty">
+        <div class="hero">◐</div>
+        <h1>Flojoke</h1>
+        <p>Flow cytometry analysis in your browser. Your files never leave this computer.</p>
+        <div class="row center-row">
+          <button class="primary act-open">Open FCS files…</button>
+          <button class="act-demo">Try demo data</button>
+        </div>
+        <p class="muted small">…or drag &amp; drop .fcs files (FCS 2.0, 3.0, 3.1) anywhere on this window.</p>
+      </div>
+
+      <div id="plot-area" class="hidden">
+        <div class="plotbar">
+          <div id="crumbs" class="crumbs"></div>
+          <div class="controls">
+            <label>X <select id="sel-x"></select></label>
+            <button id="btn-axis-x" class="icon" title="X axis scale">⚙</button>
+            <button id="btn-swap" class="icon" title="Swap axes">⇄</button>
+            <label>Y <select id="sel-y"></select></label>
+            <button id="btn-axis-y" class="icon" title="Y axis scale">⚙</button>
+            <label>Plot
+              <select id="sel-plot">
+                <option value="pseudo">Pseudocolor</option>
+                <option value="dot">Dot plot</option>
+                <option value="hist">Histogram</option>
+              </select>
+            </label>
+            <label id="cmap-wrap">Colors
+              <select id="sel-cmap">
+                <option value="classic">Spectrum</option>
+                <option value="viridis">Viridis</option>
+                <option value="inferno">Inferno</option>
+                <option value="gray">Grayscale</option>
+              </select>
+            </label>
+            <span id="hist-opts">
+              <label class="inline"><input type="checkbox" id="chk-overlay"> Overlay samples</label>
+              <label class="inline"><input type="checkbox" id="chk-smooth"> Smooth</label>
+            </span>
+          </div>
+          <div class="tools">
+            <button data-tool="pointer" title="Select / edit (V)">➚ Select</button>
+            <button data-tool="rect" title="Rectangle gate (R)">▭ Rectangle</button>
+            <button data-tool="polygon" title="Polygon gate (P)">⬠ Polygon</button>
+            <button data-tool="quad" title="Quadrant gate (Q)">✚ Quadrant</button>
+            <button data-tool="range" title="Range gate (R)">↔ Range</button>
+          </div>
+        </div>
+        <div id="plotwrap" class="plotwrap">
+          <div class="stack">
+            <canvas id="cv-base"></canvas>
+            <canvas id="cv-over"></canvas>
+          </div>
+        </div>
+        <div class="plotfoot"><span id="caption"></span><span id="hint" class="muted"></span></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <section class="panel">
+        <h3>Statistics</h3>
+        <div id="stats"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div id="modal-box" class="modal-box">
+      <div class="modal-head"><span id="modal-title"></span><button id="modal-close" class="icon">×</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div class="dropveil">Drop FCS files or a workspace to load</div>
+  <input type="file" id="file-fcs" multiple accept=".fcs,.lmd,.FCS" hidden>
+  <input type="file" id="file-ws" accept=".json" hidden>
+
+  <script src="js/transforms.js"></script>
+  <script src="js/fcs.js"></script>
+  <script src="js/gates.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
